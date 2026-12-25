@@ -30,7 +30,7 @@ def get_neighbors(state):
     return neighbors
 
 
-def random_state(steps=5):
+def random_state(steps=15):
     state=Goal_state
     for _ in range(steps):
         state= random.choice( get_neighbors(state))
