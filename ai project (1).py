@@ -30,7 +30,7 @@ def get_neighbors(state):
     return neighbors
 
 
-def random_state(steps=15):
+def random_state(steps=10):
     state=Goal_state
     for _ in range(steps):
         state= random.choice( get_neighbors(state))
@@ -197,14 +197,15 @@ def greedy(start):
 
 
 
-
+algorithm=greedy
 start =random_state()
 t=time.time()
-visited,path=bfs(start)
+visited,path=algorithm(start)
 
-print("time :" ,(time.time()-t),"s")
+print("the algorithm is ",algorithm.__name__)
+print(f"time: {time.time() - t:.6f} s")
 print("nodes expanded :", len(visited))
 print("path length:", len(path )-1,"moves")
-print("time :" ,(time.time()-t),"s")
+print(f"time: {time.time() - t:.6f} s")
 print()
 print_path(path)
