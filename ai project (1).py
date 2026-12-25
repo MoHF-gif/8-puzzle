@@ -62,48 +62,73 @@ def print_path(path):
             print(line)
         print()
 
+def bfs(start):
+    queue = deque([start])
+    parent = {start: None}
+    visited = []
+
+    while queue:
+        current = queue.popleft()
+        visited.append(current)
+        if current == Goal_state:
+            return visited, reconstruct_path(parent, current)
+        for neighbor in get_neighbors(current):
+            if neighbor not in parent:
+                parent[neighbor] = current
+                queue.append(neighbor)
+    return visited, None
+
 def ucs(start):
 
     queue = [(0, start)]
-
     parent = {start: None}
-
     visited = []
 
     best_cost = {start: 0}
 
     while queue:
-
         cost, current = heapq.heappop(queue)
-
         if cost > best_cost[current]:
-            continue
 
+            continue
         visited.append(current)
 
         if current == Goal_state:
-
             path = []
-
             while current is not None:
+
                 path.append(current)
                 current = parent[current]
 
             return visited, path[::-1]
-
         for neighbor in get_neighbors(current):
-
             new_cost = cost + 1
 
             if neighbor not in best_cost or new_cost < best_cost[neighbor]:
-
                 best_cost[neighbor] = new_cost
-
                 parent[neighbor] = current
-
                 heapq.heappush(queue, (new_cost, neighbor))
 
     return visited, None
+
+def dfs(start):
+    frontier = [start]
+    parent = {start: None}
+    visited_order = []
+
+    while frontier:
+        state = frontier.pop()
+        visited_order.append(state)
+
+        if state == Goal_state:
+            return visited_order, reconstruct_path(parent, state)
+
+        for nxt in get_neighbors(state):
+            if nxt not in parent:
+                parent[nxt] = state
+                frontier.append(nxt)
+
+    return visited_order, None
 
 def dls(start, limit=10):
     frontier = [start]
@@ -141,21 +166,7 @@ def ids(start, max_depth=31):
 
 
 
-def bfs(start):
-    queue = deque([start])
-    parent = {start: None}
-    visited = []
 
-    while queue:
-        current = queue.popleft()
-        visited.append(current)
-        if current == Goal_state:
-            return visited, reconstruct_path(parent, current)
-        for neighbor in get_neighbors(current):
-            if neighbor not in parent:
-                parent[neighbor] = current
-                queue.append(neighbor)
-    return visited, None
 
 def h_manhattan(state):
     total = 0
@@ -184,9 +195,12 @@ def greedy(start):
 
     return visited_order, None
 
+
+
+
 start =random_state()
 t=time.time()
-visited,path=ucs(start)
+visited,path=bfs(start)
 
 print("time :" ,(time.time()-t),"s")
 print("nodes expanded :", len(visited))
